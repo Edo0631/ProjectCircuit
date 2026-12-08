@@ -325,81 +325,153 @@ const CURRICULUM_DATA = {
           id: 4,
           unitId: 2,
           title: "Nivel 4: Divisores de Voltaje y Corriente",
-          shortDesc: "Herramientas rapidas para hallar tensiones en serie y corrientes en paralelo.",
+          shortDesc: "Como se reparte la tension en serie y la corriente en paralelo en un circuito.",
           theory: {
-            heading: "Reglas de Division de Voltaje y Corriente",
+            heading: "Divisores de Voltaje y Corriente",
             paragraphs: [
-              "En esta seccion se debe explicar como repartir el voltaje total entre resistencias en serie mediante el divisor de voltaje.",
-              "Explica tambien como calcular la corriente de una rama en paralelo usando el divisor de corriente."
+              "Cuando tienes resistencias en serie, la corriente es la misma en todas, pero el voltaje de la fuente se va repartiendo entre ellas. Si una resistencia es mas grande que otra, se queda con una mayor parte del voltaje total.",
+              "En cambio, cuando la corriente llega a un nodo y se abre en ramas en paralelo, todas comparten el mismo voltaje pero la corriente se reparte al reves: pasa mas corriente por el camino con menor resistencia y menos por el de mayor resistencia.",
+              "Si en un circuito aparecen varias ramas o combinaciones, siempre puedes ir simplificando poco a poco hasta dejar claro que parte se reparte y que parte ya conoces."
             ],
             diagramSvg: `
-              <svg width="340" height="100" viewBox="0 0 340 100" xmlns="http://www.w3.org/2000/svg">
-                <rect x="40" y="15" width="260" height="70" rx="8" fill="#E8EEEE" stroke="#52717A" stroke-width="2"/>
-                <text x="170" y="42" fill="#203943" font-size="13" font-weight="bold" text-anchor="middle">Divisor de Voltaje: Vx = Vt * (Rx / Req)</text>
-                <text x="170" y="68" fill="#34515A" font-size="13" font-weight="bold" text-anchor="middle">Divisor de Corriente: I1 = It * (R2 / (R1 + R2))</text>
-              </svg>
+              <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: center; width: 100%; padding: 0.5rem 0;">
+                <svg width="275" height="135" viewBox="0 0 275 135" xmlns="http://www.w3.org/2000/svg">
+                  <text x="137" y="18" fill="#203943" font-size="11.5" font-weight="bold" text-anchor="middle">Voltaje en Serie (V total se reparte)</text>
+                  
+                  <rect x="14" y="50" width="26" height="50" fill="#203943" rx="4"/>
+                  <text x="27" y="79" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">Vt</text>
+                  
+                  <line x1="27" y1="50" x2="27" y2="42" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="27" y1="42" x2="248" y2="42" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="248" y1="42" x2="248" y2="112" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="248" y1="112" x2="27" y2="112" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="27" y1="112" x2="27" y2="100" stroke="#203943" stroke-width="2.5"/>
+                  
+                  <rect x="66" y="31" width="58" height="22" fill="#34515A" rx="4"/>
+                  <text x="95" y="46" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">R1 → V1</text>
+                  
+                  <rect x="156" y="31" width="58" height="22" fill="#52717A" rx="4"/>
+                  <text x="185" y="46" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">R2 → V2</text>
+                </svg>
+
+                <svg width="275" height="135" viewBox="0 0 275 135" xmlns="http://www.w3.org/2000/svg">
+                  <text x="137" y="18" fill="#203943" font-size="11.5" font-weight="bold" text-anchor="middle">Corriente en Paralelo (I total se reparte)</text>
+                  
+                  <line x1="16" y1="76" x2="78" y2="76" stroke="#203943" stroke-width="2.5"/>
+                  <text x="46" y="64" fill="#203943" font-size="10.5" font-weight="bold" text-anchor="middle">It →</text>
+                  <circle cx="78" cy="76" r="4" fill="#203943"/>
+                  
+                  <line x1="78" y1="76" x2="118" y2="48" stroke="#52717A" stroke-width="2"/>
+                  <line x1="118" y1="48" x2="195" y2="48" stroke="#52717A" stroke-width="2"/>
+                  <rect x="128" y="38" width="50" height="20" fill="#34515A" rx="4"/>
+                  <text x="153" y="52" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">R1</text>
+                  <text x="225" y="52" fill="#203943" font-size="10.5" font-weight="bold">→ I1</text>
+                  
+                  <line x1="78" y1="76" x2="118" y2="104" stroke="#52717A" stroke-width="2"/>
+                  <line x1="118" y1="104" x2="195" y2="104" stroke="#52717A" stroke-width="2"/>
+                  <rect x="128" y="94" width="50" height="20" fill="#52717A" rx="4"/>
+                  <text x="153" y="108" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">R2</text>
+                  <text x="225" y="108" fill="#203943" font-size="10.5" font-weight="bold">→ I2</text>
+                </svg>
+              </div>
             `
           },
           formulas: [
             {
-              name: "Formula de ejemplo 1",
-              expression: "X = Y + Z",
-              description: "Descripcion breve de la formula."
+              name: "Divisor de Voltaje (Serie)",
+              expression: "Vx = Vtotal × (Rx / Rtotal)",
+              description: "Para resistencias en serie: arriba va la resistencia donde quieres medir el voltaje (Rx)."
             },
             {
-              name: "Formula de ejemplo 2",
-              expression: "Vx = Vt * (Rx / Rt)",
-              description: "Descripcion breve de la segunda formula."
+              name: "Divisor de Corriente (Rama 1)",
+              expression: "I1 = Itotal × [R2 / (R1 + R2)]",
+              description: "Para dos ramas en paralelo: arriba va la resistencia opuesta (R2)."
+            },
+            {
+              name: "Divisor de Corriente (Rama 2)",
+              expression: "I2 = Itotal × [R1 / (R1 + R2)]",
+              description: "Para hallar I2 en dos ramas en paralelo: arriba va R1."
             }
           ],
+          // Ejemplo con dos columnas: voltaje en serie y corriente en paralelo
           example: {
-            problem: "Problema de ejemplo para mostrar la estructura del Nivel 4.",
-            image: `<img src="assets/images/nivel4_ejemplo.png" alt="Circuito de ejemplo Nivel 4">`,
-            steps: [
-              "Paso 1: Identificar datos.",
-              "Paso 2: Aplicar formula.",
-              "Paso 3: Sustituir valores.",
-              "Paso 4: Obtener resultado."
+            problem: "Resolvamos ambos circuitos simples usando los mismos valores de resistencia (R1 = 2 Ω y R2 = 8 Ω): a la izquierda un Divisor de Voltaje con VT = 20 V, y a la derecha un Divisor de Corriente con IT = 10 A.",
+            columns: [
+              {
+                title: "Divisor de Voltaje (Serie)",
+                image: "img/u2-nivel4/nivel4-ejemplo-voltaje.png",
+                imageAlt: "Circuito simple de divisor de voltaje con VT, R1 y R2",
+                steps: [
+                  "<strong>Paso 1:</strong> Como R1 (2 Ω) y R2 (8 Ω) estan en serie, sumamos la resistencia total: Rtotal = 2 + 8 = 10 Ω.",
+                  "<strong>Paso 2:</strong> En serie va arriba la resistencia donde mides el voltaje. Para R1: V1 = 20 × (2 / 10) = 4 V.",
+                  "<strong>Paso 3:</strong> Para R2: V2 = 20 × (8 / 10) = 16 V. R2 es mayor y se lleva mas voltaje; juntos suman 4 V + 16 V = 20 V."
+                ]
+              },
+              {
+                title: "Divisor de Corriente (Paralelo)",
+                image: "img/u2-nivel4/nivel4-ejemplo-corriente.png",
+                imageAlt: "Circuito simple de divisor de corriente con IT, R1 y R2",
+                steps: [
+                  "<strong>Paso 1:</strong> Ahora las mismas resistencias (R1 = 2 Ω y R2 = 8 Ω) estan en paralelo con una corriente total IT = 10 A.",
+                  "<strong>Paso 2:</strong> En paralelo va arriba la resistencia opuesta. Para I1 (rama de 2 Ω) usamos R2 arriba: I1 = 10 × [8 / (2 + 8)] = 8 A.",
+                  "<strong>Paso 3:</strong> Para I2 (rama de 8 Ω) usamos R1 arriba: I2 = 10 × [2 / (2 + 8)] = 2 A. Por R1 (menor resistencia) pasa mas corriente y suman 8 A + 2 A = 10 A."
+                ]
+              }
             ]
           },
+          // Ejercicios del nivel 4 con sus diagramas en img/
           exercises: [
             {
               id: "u2n4e1",
               type: "numeric",
-              question: "Calcula 2 + 3",
-              unit: "V",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Suma ambos valores.",
-              procedure: "2 + 3 = 5."
+              question: "Observa el circuito de divisor de corriente (IT = 12 A, R1 = 3 Ω y R2 = 6 Ω). Calcula la corriente I1 (en A) que pasa por R1.",
+              image: "img/u2-nivel4/nivel4-ej1.png",
+              imageAlt: "Divisor de corriente del ejercicio 1 con IT igual a 12 A, R1 de 3 ohmios y R2 de 6 ohmios",
+              unit: "A",
+              answer: 8,
+              tolerance: 0.05,
+              hint: "En divisor de corriente va arriba la resistencia opuesta: I1 = 12 × [6 / (3 + 6)].",
+              procedure: "I1 = 12 A × [6 / (3 + 6)] = 12 × (6 / 9) = 72 / 9 = 8 A."
             },
             {
               id: "u2n4e2",
               type: "numeric",
-              question: "Calcula 8 - 3",
-              unit: "V",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Resta ambos valores.",
-              procedure: "8 - 3 = 5."
+              question: "Observa el circuito de divisor de corriente (IT = 10 A, R1 = 4 Ω y R2 = 1 Ω). Calcula la corriente I2 (en A) que pasa por R2.",
+              image: "img/u2-nivel4/nivel4-ej2.png",
+              imageAlt: "Divisor de corriente del ejercicio 2 con IT igual a 10 A, R1 de 4 ohmios y R2 de 1 ohmio",
+              unit: "A",
+              answer: 8,
+              tolerance: 0.05,
+              hint: "Para hallar I2 pon R1 arriba en la fraccion: I2 = 10 × [4 / (4 + 1)].",
+              procedure: "I2 = 10 A × [4 / (4 + 1)] = 10 × (4 / 5) = 40 / 5 = 8 A."
             },
             {
               id: "u2n4e3",
               type: "multiple",
-              question: "Ejercicio de ejemplo opcion multiple (Nivel 4)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 1,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              question: "Observa el circuito en serie del divisor de voltaje (VT = V1 + V2). ¿Como se reparte el voltaje total entre R1 y R2?",
+              image: "img/u2-nivel4/nivel4-ej3.png",
+              imageAlt: "Divisor de voltaje en serie del ejercicio 3 con fuente VT y resistencias R1 y R2",
+              options: [
+                "La resistencia de mayor valor se lleva mayor voltaje",
+                "La resistencia de menor valor se lleva mayor voltaje",
+                "Ambos resistores siempre tienen exactamente 0 V",
+                "La corriente cambia en cada resistencia del circuito en serie"
+              ],
+              answer: 0,
+              hint: "En serie la corriente I es la misma en ambos elementos y a mayor resistencia le toca mayor caida de voltaje.",
+              procedure: "En un circuito en serie, la corriente I es igual en R1 y R2, y el voltaje se reparte proporcionalmente: a mayor resistencia, mayor voltaje."
             },
             {
               id: "u2n4e4",
-              type: "multiple",
-              question: "Segundo ejercicio de ejemplo opcion multiple (Nivel 4)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 0,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              type: "numeric",
+              question: "Observa el circuito de divisor de voltaje en serie (VT = 15 V, R1 = 3 Ω y R2 = 2 Ω). Calcula el voltaje V1 (en V) en R1.",
+              image: "img/u2-nivel4/nivel4-ej4.png",
+              imageAlt: "Divisor de voltaje del ejercicio 4 con VT igual a 15 V, R1 de 3 ohmios y R2 de 2 ohmios",
+              unit: "V",
+              answer: 9,
+              tolerance: 0.05,
+              hint: "Suma las resistencias en serie (3 + 2 = 5 Ω) y aplica V1 = 15 × (3 / 5).",
+              procedure: "Rtotal = 3 + 2 = 5 Ω. Luego V1 = 15 V × (3 / 5) = 45 / 5 = 9 V."
             }
           ]
         }

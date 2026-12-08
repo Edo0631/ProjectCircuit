@@ -8,11 +8,13 @@
  */
 
 const App = (() => {
+  // Guarda la pantalla activa, la unidad o nivel elegido y el feedback actual
   let currentView = "home";
   let selectedUnitId = null;
   let selectedLevelId = null;
   let currentFeedback = null;
 
+  // Convierte el estado interno en texto legible
   function formatStatusLabel(status) {
     const labels = {
       pendiente: "Pendiente",
@@ -22,6 +24,7 @@ const App = (() => {
     return labels[status] || "Pendiente";
   }
 
+  // Resalta el enlace activo en la barra superior
   function updateNavbarActive(viewName) {
     const buttons = document.querySelectorAll(".nav-link");
     buttons.forEach((btn) => {
@@ -38,6 +41,7 @@ const App = (() => {
     });
   }
 
+  // Cambia de vista y desplaza hacia arriba
   function navigate(viewName, unitId = null, levelId = null) {
     currentView = viewName;
     if (unitId !== null) selectedUnitId = unitId;
@@ -49,6 +53,7 @@ const App = (() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Pinta la vista correspondiente
   function render() {
     const container = document.getElementById("app-container");
     if (!container) return;
@@ -77,6 +82,7 @@ const App = (() => {
     }
   }
 
+  // Genera las tarjetas de unidades para inicio y el apartado de unidades
   function buildUnitCardsHtml() {
     return CURRICULUM_DATA.units
       .map((unit) => {
@@ -123,6 +129,7 @@ const App = (() => {
       .join("");
   }
 
+  // Vista principal del curso
   function renderHomeView() {
     const stats = ProgressManager.getGlobalStats();
 
@@ -162,6 +169,7 @@ const App = (() => {
     `;
   }
 
+  // Vista con todas las unidades
   function renderUnitsOnlyView() {
     return `
       <div class="section-title">
@@ -173,6 +181,7 @@ const App = (() => {
     `;
   }
 
+  // Vista de una unidad y sus niveles
   function renderSingleUnitView(unitId) {
     const unit = CURRICULUM_DATA.units.find((u) => u.id === unitId);
     if (!unit) return renderHomeView();
@@ -258,6 +267,7 @@ const App = (() => {
     `;
   }
 
+  // Vista completa del nivel: teoria, formulas, ejemplo y ejercicios
   function renderLevelView(levelId) {
     let targetUnit = null;
     let targetLevel = null;
@@ -296,11 +306,55 @@ const App = (() => {
       )
       .join("");
 
-    const exampleImageHtml = targetLevel.example.image
-      ? `<div class="diagram-container">${targetLevel.example.image}</div>`
-      : "";
+    // Soporta ejemplo en dos columnas (con imagen por columna) o ejemplo sencillo con imagen/HTML
+    let exampleBodyHtml = "";
+    if (Array.isArray(targetLevel.example.columns) && targetLevel.example.columns.length > 0) {
+      const colsHtml = targetLevel.example.columns
+        .map((col) => {
+          const colImgHtml = col.image
+            ? `
+              <div class="example-col-img">
+                <img
+                  src="${col.image}"
+                  alt="${col.imageAlt || col.title || "Circuito del ejemplo"}"
+                />
+              </div>
+            `
+            : "";
 
-    const stepsHtml = targetLevel.example.steps.map((s) => `<li>${s}</li>`).join("");
+          const colStepsHtml = (col.steps || []).map((s) => `<li>${s}</li>`).join("");
+
+          return `
+            <div class="example-col-card">
+              <h3>${col.title}</h3>
+              ${colImgHtml}
+              <div class="example-col-steps">
+                <strong>Procedimiento:</strong>
+                <ol>
+                  ${colStepsHtml}
+                </ol>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      exampleBodyHtml = `<div class="example-columns-grid">${colsHtml}</div>`;
+    } else {
+      const exampleImageHtml = targetLevel.example.image
+        ? `<div class="diagram-container">${targetLevel.example.image}</div>`
+        : "";
+      const stepsHtml = (targetLevel.example.steps || []).map((s) => `<li>${s}</li>`).join("");
+      exampleBodyHtml = `
+        ${exampleImageHtml}
+        <div class="example-steps">
+          <strong>Procedimiento de solucion:</strong>
+          <ol>
+            ${stepsHtml}
+          </ol>
+        </div>
+      `;
+    }
 
     const exercisesSectionHtml = prog.exercisesFinished
       ? renderLevelResultsBox(targetLevel, prog)
@@ -387,13 +441,7 @@ const App = (() => {
             Ejemplo Resuelto Paso a Paso
           </h2>
           <p><strong>Problema:</strong> ${targetLevel.example.problem}</p>
-          ${exampleImageHtml}
-          <div class="example-steps">
-            <strong>Procedimiento de solucion:</strong>
-            <ol>
-              ${stepsHtml}
-            </ol>
-          </div>
+          ${exampleBodyHtml}
         </div>
         <div>
           <button
@@ -411,11 +459,23 @@ const App = (() => {
     `;
   }
 
+  // Renderiza el ejercicio activo y su diagrama si lo tiene
   function renderActiveExerciseBox(level, prog) {
     const idx = prog.currentExerciseIndex;
     const total = level.exercises.length;
     const exercise = level.exercises[idx];
     const exState = prog.exercises[idx];
+
+    const exerciseImageHtml = exercise.image
+      ? `
+        <div class="diagram-container exercise-diagram">
+          <img
+            src="${exercise.image}"
+            alt="${exercise.imageAlt || "Diagrama del ejercicio"}"
+          />
+        </div>
+      `
+      : "";
 
     let inputHtml = "";
 
@@ -511,6 +571,8 @@ const App = (() => {
 
         <p class="exercise-question">${idx + 1}. ${exercise.question}</p>
 
+        ${exerciseImageHtml}
+
         ${inputHtml}
 
         <div class="exercise-actions">
@@ -529,6 +591,7 @@ const App = (() => {
     `;
   }
 
+  // Resumen al terminar los ejercicios de un nivel
   function renderLevelResultsBox(level, prog) {
     return `
       <div class="results-summary">
@@ -569,6 +632,7 @@ const App = (() => {
     `;
   }
 
+  // Vista de seguimiento y calificaciones
   function renderProgressView() {
     const stats = ProgressManager.getGlobalStats();
 
@@ -632,6 +696,7 @@ const App = (() => {
     `;
   }
 
+  // Vista informativa
   function renderAboutView() {
     return `
       <section class="content-card">
@@ -659,6 +724,7 @@ const App = (() => {
     `;
   }
 
+  // Manejadores de eventos
   function handleToggleReading(levelId, sectionKey) {
     ProgressManager.toggleReading(levelId, sectionKey);
     render();
