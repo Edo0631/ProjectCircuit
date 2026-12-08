@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuitos Electricos en Corriente Directa | Plataforma Educativa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barra de navegacion superior fija -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand" onclick="App.navigate('home')" role="button" tabindex="0">
+        <span class="brand-icon"> CD </span>
+        <div class="brand-text">
+          <strong>Circuitos CD</strong>
+          <small>Ingenieria y Practica</small>
+        </div>
+      </div>
+
+      <nav class="navbar-menu" aria-label="Navegacion principal">
+        <button class="nav-link active" data-view="home" onclick="App.navigate('home')">
+          Inicio
+        </button>
+        <button class="nav-link" data-view="units" onclick="App.navigate('units')">
+          Unidades
+        </button>
+        <button class="nav-link" data-view="progress" onclick="App.navigate('progress')">
+          Progreso
+        </button>
+        <button class="nav-link" data-view="about" onclick="App.navigate('about')">
+          Acerca del Proyecto
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor principal donde js/app.js dibuja cada pantalla -->
+  <main id="app-container" class="main-container"></main>
+
+  <footer class="app-footer">
+    <p>Plataforma Educativa de Circuitos Electricos en Corriente Directa &bull; Aprendizaje Gradual Interactivo</p>
+  </footer>
+
+  <!-- Scripts del sistema (respetar este orden de carga) -->
+  <script src="js/data.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
