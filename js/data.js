@@ -224,96 +224,141 @@ const CURRICULUM_DATA = {
           id: 3,
           unitId: 2,
           title: "Nivel 3: Serie y Paralelo",
-          shortDesc: "Calculo de resistencia equivalente en conexiones serie y paralelo.",
+          shortDesc: "Calculo de resistencia equivalente y resistencias incognitas en arreglos serie y paralelo.",
           theory: {
             heading: "Asociacion de Resistores en Serie y Paralelo",
             paragraphs: [
-              "En esta seccion se debe explicar como se comportan la corriente y el voltaje en una conexion en serie frente a una conexion en paralelo.",
-              "Detalla aqui el concepto de resistencia equivalente (Req) para simplificar circuitos."
+              "En una conexion en serie, los resistores se conectan uno tras otro formando un unico camino para la corriente. Por eso, la corriente es exactamente la misma en todos los elementos, mientras que la resistencia total aumenta al sumarse cada oposicion al paso de electrones.",
+              "En una conexion en paralelo, todos los resistores comparten los mismos dos nodos, asi que reciben exactamente el mismo voltaje. Al existir varios caminos disponibles, la corriente se divide y la resistencia equivalente siempre resulta menor que la resistencia mas pequena del grupo.",
+              "Cuando un circuito incluye una fuente de voltaje VT y conocemos la corriente total IT, podemos hallar la resistencia equivalente (Req = VT / IT) y despejar cualquier resistencia incognita del arreglo."
             ],
             diagramSvg: `
-              <svg width="340" height="110" viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg">
-                <text x="85" y="20" fill="#203943" font-size="12" font-weight="bold" text-anchor="middle">SERIE</text>
-                <line x1="20" y1="55" x2="150" y2="55" stroke="#203943" stroke-width="3"/>
-                <rect x="40" y="43" width="35" height="24" fill="#52717A" rx="3"/>
-                <text x="57" y="59" fill="#FFF" font-size="11" text-anchor="middle">R1</text>
-                <rect x="95" y="43" width="35" height="24" fill="#52717A" rx="3"/>
-                <text x="112" y="59" fill="#FFF" font-size="11" text-anchor="middle">R2</text>
+              <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: center; width: 100%; padding: 0.5rem 0;">
+                <svg width="275" height="125" viewBox="0 0 275 125" xmlns="http://www.w3.org/2000/svg">
+                  <text x="137" y="18" fill="#203943" font-size="11.5" font-weight="bold" text-anchor="middle">Conexion en Serie (Misma Corriente)</text>
+                  <line x1="25" y1="65" x2="250" y2="65" stroke="#203943" stroke-width="2.5"/>
+                  <circle cx="25" cy="65" r="4" fill="#203943"/>
+                  <circle cx="250" cy="65" r="4" fill="#203943"/>
+                  <rect x="65" y="53" width="54" height="24" fill="#34515A" rx="4"/>
+                  <text x="92" y="69" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">R1</text>
+                  <rect x="155" y="53" width="54" height="24" fill="#52717A" rx="4"/>
+                  <text x="182" y="69" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">R2</text>
+                  <text x="137" y="104" fill="#34515A" font-size="10.5" font-weight="bold" text-anchor="middle">Req = R1 + R2</text>
+                </svg>
 
-                <text x="255" y="20" fill="#203943" font-size="12" font-weight="bold" text-anchor="middle">PARALELO</text>
-                <line x1="195" y1="55" x2="215" y2="55" stroke="#203943" stroke-width="3"/>
-                <line x1="215" y1="35" x2="215" y2="80" stroke="#203943" stroke-width="3"/>
-                <line x1="215" y1="35" x2="295" y2="35" stroke="#203943" stroke-width="3"/>
-                <line x1="215" y1="80" x2="295" y2="80" stroke="#203943" stroke-width="3"/>
-                <line x1="295" y1="35" x2="295" y2="80" stroke="#203943" stroke-width="3"/>
-                <line x1="295" y1="55" x2="315" y2="55" stroke="#203943" stroke-width="3"/>
-                <rect x="237" y="24" width="36" height="20" fill="#34515A" rx="3"/>
-                <text x="255" y="38" fill="#FFF" font-size="10" text-anchor="middle">R1</text>
-                <rect x="237" y="69" width="36" height="20" fill="#34515A" rx="3"/>
-                <text x="255" y="83" fill="#FFF" font-size="10" text-anchor="middle">R2</text>
-              </svg>
+                <svg width="275" height="125" viewBox="0 0 275 125" xmlns="http://www.w3.org/2000/svg">
+                  <text x="137" y="18" fill="#203943" font-size="11.5" font-weight="bold" text-anchor="middle">Conexion en Paralelo (Mismo Voltaje)</text>
+                  <line x1="30" y1="65" x2="75" y2="65" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="75" y1="40" x2="75" y2="90" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="75" y1="40" x2="200" y2="40" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="75" y1="90" x2="200" y2="90" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="200" y1="40" x2="200" y2="90" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="200" y1="65" x2="245" y2="65" stroke="#203943" stroke-width="2.5"/>
+                  <circle cx="30" cy="65" r="4" fill="#203943"/>
+                  <circle cx="245" cy="65" r="4" fill="#203943"/>
+                  <rect x="110" y="29" width="54" height="22" fill="#34515A" rx="4"/>
+                  <text x="137" y="44" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">R1</text>
+                  <rect x="110" y="79" width="54" height="22" fill="#52717A" rx="4"/>
+                  <text x="137" y="94" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">R2</text>
+                  <text x="137" y="116" fill="#34515A" font-size="10.5" font-weight="bold" text-anchor="middle">Req = (R1 × R2) / (R1 + R2)</text>
+                </svg>
+              </div>
             `
           },
           formulas: [
             {
-              name: "Formula de ejemplo 1",
-              expression: "X = Y + Z",
-              description: "Descripcion breve de la formula."
+              name: "Resistencia Equivalente en Serie",
+              expression: "Req = R1 + R2 + ... + Rn",
+              description: "En serie se suman directamente todas las resistencias; la corriente es igual en cada una."
             },
             {
-              name: "Formula de ejemplo 2",
-              expression: "Req = R1 + R2",
-              description: "Descripcion breve de la segunda formula."
+              name: "Dos Resistencias en Paralelo",
+              expression: "Req = (R1 × R2) / (R1 + R2)",
+              description: "Producto sobre suma: formula rapida cuando tienes exactamente dos ramas en paralelo."
+            },
+            {
+              name: "Paralelo General (n Ramas)",
+              expression: "1 / Req = 1/R1 + 1/R2 + ... + 1/Rn",
+              description: "El inverso de la resistencia equivalente es la suma de los inversos de cada rama."
             }
           ],
           example: {
-            problem: "Problema de ejemplo para mostrar la estructura del Nivel 3.",
-            image: `<img src="assets/images/nivel3_ejemplo.png" alt="Circuito de ejemplo Nivel 3">`,
-            steps: [
-              "Paso 1: Identificar datos.",
-              "Paso 2: Aplicar formula.",
-              "Paso 3: Sustituir valores.",
-              "Paso 4: Obtener resultado."
+            problem: "Calculemos la resistencia incognita R3 en dos circuitos alimentados por fuentes de CD: a la izquierda un lazo en serie con VT = 30 V e IT = 2 A (R1 = 4 Ω, R2 = 6 Ω), y a la derecha tres ramas en paralelo con VT = 12 V e IT = 12 A (R1 = 6 Ω, R2 = 3 Ω).",
+            columns: [
+              {
+                title: "Circuito en Serie (VT = 30 V, IT = 2 A)",
+                image: "img/u2-nivel3/nivel3-ejemplo-serie.png",
+                imageAlt: "Ejemplo de resistencias en serie con fuente VT de 30 V, R1 de 4 ohmios, R2 de 6 ohmios y R3 incognita",
+                steps: [
+                  "<strong>Paso 1:</strong> Calculamos la resistencia total del circuito con Ley de Ohm: Req = VT / IT = 30 V / 2 A = 15 Ω.",
+                  "<strong>Paso 2:</strong> En serie, la resistencia equivalente es la suma de todas: 15 Ω = 4 Ω + 6 Ω + R3.",
+                  "<strong>Paso 3:</strong> Despejamos R3: R3 = 15 Ω - 10 Ω = 5 Ω."
+                ]
+              },
+              {
+                title: "Circuito en Paralelo (VT = 12 V, IT = 12 A)",
+                image: "img/u2-nivel3/nivel3-ejemplo-paralelo.png",
+                imageAlt: "Ejemplo de resistencias en paralelo con fuente VT de 12 V, R1 de 6 ohmios, R2 de 3 ohmios y R3 incognita",
+                steps: [
+                  "<strong>Paso 1:</strong> Calculamos la resistencia equivalente total: Req = VT / IT = 12 V / 12 A = 1 Ω.",
+                  "<strong>Paso 2:</strong> Aplicamos la suma de inversos: 1/1 = 1/6 + 1/3 + 1/R3 → 1 = 1/2 + 1/R3.",
+                  "<strong>Paso 3:</strong> Despejamos: 1/R3 = 1 - 1/2 = 1/2, por lo tanto R3 = 2 Ω."
+                ]
+              }
             ]
           },
           exercises: [
             {
               id: "u2n3e1",
               type: "numeric",
-              question: "Calcula 2 + 3",
+              question: "Observa el circuito en serie alimentado por VT = 48 V, por el cual circula una corriente total IT = 2 A. Si R1 = 5 Ω y R2 = 10 Ω, calcula el valor de R3 (en Ω).",
+              image: "img/u2-nivel3/nivel3-ej1.png",
+              imageAlt: "Circuito en serie del ejercicio 1 con fuente VT de 48 V, R1 de 5 ohmios, R2 de 10 ohmios y R3 incognita",
               unit: "Ohm",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Suma ambos valores.",
-              procedure: "2 + 3 = 5."
+              answer: 9,
+              tolerance: 0.05,
+              hint: "Primero halla Req = VT / IT = 48 / 2 = 24 Ω. Luego resta R1 y R2 para obtener R3.",
+              procedure: "1) Req = 48 V / 2 A = 24 Ω. 2) En serie: 5 + 10 + R3 = 24 Ω → R3 = 24 - 15 = 9 Ω."
             },
             {
               id: "u2n3e2",
-              type: "multiple",
-              question: "Ejercicio de ejemplo opcion multiple (Nivel 3)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 1,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              type: "numeric",
+              question: "Observa el circuito en paralelo conectado a VT = 24 V que entrega una corriente total IT = 12 A. Si R1 = 12 Ω y R2 = 4 Ω, calcula el valor de R3 (en Ω).",
+              image: "img/u2-nivel3/nivel3-ej2.png",
+              imageAlt: "Circuito en paralelo del ejercicio 2 con fuente VT de 24 V, R1 de 12 ohmios, R2 de 4 ohmios y R3 incognita",
+              unit: "Ohm",
+              answer: 6,
+              tolerance: 0.05,
+              hint: "Calcula Req = 24 / 12 = 2 Ω y sustituye en 1/Req = 1/R1 + 1/R2 + 1/R3.",
+              procedure: "1) Req = 24 V / 12 A = 2 Ω. 2) 1/2 = 1/12 + 1/4 + 1/R3 → 6/12 = 4/12 + 1/R3 → 1/R3 = 2/12 = 1/6 → R3 = 6 Ω."
             },
             {
               id: "u2n3e3",
-              type: "numeric",
-              question: "Calcula 6 + 4",
-              unit: "Ohm",
-              answer: 10,
-              tolerance: 0.1,
-              hint: "Suma ambos valores.",
-              procedure: "6 + 4 = 10."
+              type: "multiple",
+              question: "Observa el circuito en paralelo conectado a la fuente VT = 12 V. ¿Como se comportan el voltaje y la corriente en R1 y R2?",
+              image: "img/u2-nivel3/nivel3-ej3.png",
+              imageAlt: "Circuito en paralelo del ejercicio 3 conectado a fuente VT de 12 V con ramas R1 y R2",
+              options: [
+                "Ambas resistencias tienen el mismo voltaje (12 V), pero la corriente se divide entre las ramas",
+                "Ambas resistencias tienen exactamente la misma corriente, pero distinto voltaje",
+                "La resistencia equivalente siempre es mayor que la suma R1 + R2",
+                "Si se desconecta R2, deja de circular corriente por R1"
+              ],
+              answer: 0,
+              hint: "Recuerda que en paralelo todos los elementos estan conectados a los mismos dos nodos de la fuente.",
+              procedure: "En paralelo, todos los componentes comparten los mismos nodos, por lo que tienen el mismo voltaje (12 V) y la corriente total se reparte entre cada rama."
             },
             {
               id: "u2n3e4",
-              type: "multiple",
-              question: "Segundo ejercicio de ejemplo opcion multiple (Nivel 3)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 3,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              type: "numeric",
+              question: "Observa el circuito mixto alimentado por VT = 27 V con una corriente total IT = 3 A. Si R1 = 4 Ω, R2 = 6 Ω y R3 = 6 Ω, calcula el valor de R4 (en Ω).",
+              image: "img/u2-nivel3/nivel3-ej4.png",
+              imageAlt: "Circuito mixto del ejercicio 4 con fuente VT de 27 V, R1 de 4 ohmios, R2 de 6 ohmios, R3 de 6 ohmios y R4 incognita",
+              unit: "Ohm",
+              answer: 2,
+              tolerance: 0.05,
+              hint: "1) Halla Req = 27 / 3 = 9 Ω. 2) Reduce el paralelo R2 || R3 = 3 Ω. 3) Despeja R4 en la malla en serie: 4 + 3 + R4 = 9 Ω.",
+              procedure: "1) Req = 27 V / 3 A = 9 Ω. 2) Paralelo R2 || R3: Rp = (6 × 6) / (6 + 6) = 3 Ω. 3) Serie total: 4 + 3 + R4 = 9 Ω → R4 = 9 - 7 = 2 Ω."
             }
           ]
         },
