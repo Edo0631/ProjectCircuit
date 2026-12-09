@@ -356,7 +356,7 @@ const CURRICULUM_DATA = {
             },
             {
               name: "Paralelo General (n Ramas)",
-              expression: "1 / Req = 1/R1 + 1/R2 + ... + 1/Rn",
+              expression: "Req = 1 / (1/R1 + 1/R2 + ... + 1/Rn)",
               description: "El inverso de la resistencia equivalente es la suma de los inversos de cada rama."
             }
           ],
