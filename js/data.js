@@ -31,85 +31,120 @@ const CURRICULUM_DATA = {
           id: 1,
           unitId: 1,
           title: "Nivel 1: Voltaje, Corriente y Resistencia",
-          shortDesc: "Conceptos fisicos fundamentales, unidades del Sistema Internacional y comportamiento basico.",
+          shortDesc: "Conceptos físicos fundamentales, unidades del Sistema Internacional y clasificación de materiales.",
           theory: {
             heading: "Conceptos de Voltaje, Corriente y Resistencia",
             paragraphs: [
-              "En esta seccion se debe explicar el concepto principal de voltaje (V), corriente (I) y resistencia (R) usando lenguaje claro y ejemplos sencillos.",
-              "Agrega aqui las unidades de medida correspondientes: Voltios (V), Amperios (A) y Ohmios (Ohm)."
+              "<strong>Carga eléctrica y circuito:</strong> La carga eléctrica (Q) es la responsable de todos los fenómenos eléctricos y se mide en <strong>Coulombs (C)</strong> (1 electrón equivale a −1.602 × 10⁻¹⁹ C). Un <strong>circuito eléctrico</strong> es un conjunto de elementos interconectados donde existe al menos una trayectoria cerrada.",
+              "<strong>Corriente eléctrica (I):</strong> Es la razón de cambio de la carga eléctrica con respecto al tiempo (i = dq/dt; en corriente directa constante, I = Q / t) y se mide en <strong>Amperios (A)</strong>, donde 1 A = 1 C/s. A diferencia de la Corriente Alterna (CA) que oscila, la <strong>Corriente Directa (CD)</strong> mantiene su valor constante y requiere dos parámetros: <strong>magnitud y dirección</strong> (invertir la flecha cambia el signo, por ejemplo 3 A → equivale a ← −3 A).",
+              "<strong>Voltaje (V):</strong> También llamado diferencia de potencial o tensión, es el trabajo o energía necesaria para mover 1 C de carga de una terminal a otra (V = W / Q). Se mide en <strong>Voltios (V)</strong>, donde 1 V = 1 J/C. Al invertir las terminales de polaridad (+ y −), el valor cambia de signo (por ejemplo, +2 V − equivale a − −2 V +).",
+              "<strong>Resistencia eléctrica (R):</strong> Es la oposición al paso de la corriente eléctrica y se mide en <strong>Ohmios (Ω)</strong>. Según su nivel de oposición, los materiales se clasifican en <strong>conductores</strong> (cobre, oro, metales), <strong>semiconductores</strong> (silicio, germanio) y <strong>aislantes</strong> (hule, madera, plástico)."
             ],
             diagramSvg: `
-              <svg width="340" height="120" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="30" y="30" width="280" height="60" rx="8" fill="none" stroke="#203943" stroke-width="3"/>
-                <rect x="18" y="45" width="24" height="30" fill="#34515A" rx="4"/>
-                <text x="30" y="65" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">V</text>
-                <rect x="135" y="18" width="70" height="24" fill="#52717A" rx="4"/>
-                <text x="170" y="34" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">R (Ohm)</text>
-                <text x="170" y="108" fill="#203943" font-size="12" font-weight="bold" text-anchor="middle">Flujo de Corriente I (A) →</text>
+              <svg width="380" height="135" viewBox="0 0 380 135" xmlns="http://www.w3.org/2000/svg">
+                <rect x="40" y="28" width="300" height="66" rx="8" fill="none" stroke="#203943" stroke-width="3"/>
+                <rect x="22" y="44" width="36" height="34" fill="#34515A" rx="5"/>
+                <text x="40" y="65" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">V (V)</text>
+                <rect x="148" y="15" width="84" height="26" fill="#52717A" rx="5"/>
+                <text x="190" y="32" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">R (Ω)</text>
+                <text x="190" y="114" fill="#203943" font-size="12" font-weight="bold" text-anchor="middle">Flujo de Corriente I (A) →</text>
+                <text x="190" y="130" fill="#52717A" font-size="10.5" font-weight="bold" text-anchor="middle">Voltaje impulsa • Corriente fluye • Resistencia se opone</text>
               </svg>
             `
           },
           formulas: [
             {
-              name: "Formula de ejemplo 1",
-              expression: "X = Y + Z",
-              description: "Descripcion breve de la formula y significado de sus variables."
+              name: "Corriente Eléctrica",
+              expression: "i = dq / dt   |   I = Q / t",
+              description: "Razón de cambio de la carga respecto al tiempo. En CD constante se divide carga Q (C) entre tiempo t (s); 1 A = 1 C/s."
             },
             {
-              name: "Formula de ejemplo 2",
-              expression: "A = B / C",
-              description: "Descripcion breve de la segunda formula del tema."
+              name: "Voltaje (Diferencia de Potencial)",
+              expression: "V = W / Q",
+              description: "Trabajo o energía W (en Joules, J) necesaria para mover una carga Q (en Coulombs, C) entre terminales; 1 V = 1 J/C."
             }
           ],
           example: {
-            problem: "Problema de ejemplo para mostrar la estructura del Nivel 1.",
-            // Ruta de la imagen del ejemplo resuelto (guardar imagen en assets/images/)
-            image: `<img src="assets/images/nivel1_ejemplo.png" alt="Circuito de ejemplo Nivel 1">`,
-            steps: [
-              "Paso 1: Identificar datos.",
-              "Paso 2: Aplicar formula.",
-              "Paso 3: Sustituir valores.",
-              "Paso 4: Obtener resultado."
+            problem: "Apliquemos las definiciones fundamentales de corriente y voltaje en dos casos básicos de corriente directa: a la izquierda calcularemos la corriente a partir de la carga y el tiempo, y a la derecha el voltaje a partir de la energía entregada.",
+            columns: [
+              {
+                title: "Cálculo de Corriente Eléctrica (Q = 30 C, t = 6 s)",
+                image: "img/u1-nivel1/nivel1-ejemplo-corriente.png",
+                imageAlt: "Conductor por el que circulan 30 Coulombs de carga en 6 segundos",
+                steps: [
+                  "<strong>Paso 1:</strong> Identificamos los datos: carga Q = 30 C y tiempo t = 6 s.",
+                  "<strong>Paso 2:</strong> Aplicamos la definición de corriente eléctrica en CD: I = Q / t.",
+                  "<strong>Paso 3:</strong> Sustituimos los valores: I = 30 C / 6 s = 5 A."
+                ]
+              },
+              {
+                title: "Cálculo de Voltaje en una Fuente (W = 48 J, Q = 4 C)",
+                image: "img/u1-nivel1/nivel1-ejemplo-voltaje.png",
+                imageAlt: "Fuente de corriente directa que entrega 48 Joules para mover 4 Coulombs",
+                steps: [
+                  "<strong>Paso 1:</strong> Identificamos los datos: energía W = 48 J y carga Q = 4 C.",
+                  "<strong>Paso 2:</strong> Aplicamos la definición de voltaje: V = W / Q.",
+                  "<strong>Paso 3:</strong> Sustituimos los valores: V = 48 J / 4 C = 12 V."
+                ]
+              }
             ]
           },
           exercises: [
             {
               id: "u1n1e1",
               type: "multiple",
-              question: "Ejercicio de ejemplo opcion multiple (Nivel 1)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 1, // Posicion de la respuesta correcta (0=A, 1=B, 2=C, 3=D)
-              hint: "Pista de ejemplo para el primer intento.",
-              procedure: "Procedimiento de ejemplo explicando por que la Opcion B es correcta."
+              question: "Observa el circuito básico de corriente directa. ¿Cuál opción relaciona correctamente cada magnitud eléctrica con su unidad en el Sistema Internacional?",
+              image: "img/u1-nivel1/nivel1-ej1.png",
+              imageAlt: "Circuito básico de corriente directa con voltaje V, corriente I y resistencia R",
+              options: [
+                "Voltaje en Amperios (A), Corriente en Ohmios (Ω), Resistencia en Voltios (V)",
+                "Voltaje en Voltios (V), Corriente en Amperios (A), Resistencia en Ohmios (Ω)",
+                "Voltaje en Watts (W), Corriente en Voltios (V), Resistencia en Coulombs (C)",
+                "Voltaje en Joules (J), Corriente en Watts (W), Resistencia en Amperios (A)"
+              ],
+              answer: 1,
+              hint: "Recuerda la relación directa: Voltaje → Voltios (V), Corriente → Amperios (A) y Resistencia → Ohmios (Ω).",
+              procedure: "En el Sistema Internacional, el voltaje (diferencia de potencial) se mide en Voltios (V), la corriente eléctrica en Amperios (A) y la resistencia eléctrica en Ohmios (Ω)."
             },
             {
               id: "u1n1e2",
               type: "numeric",
-              question: "Calcula 2 + 3",
-              unit: "V",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Suma ambos valores.",
-              procedure: "2 + 3 = 5."
+              question: "Observa el conductor mostrado: si por su sección transversal pasan Q = 45 C de carga eléctrica durante un tiempo t = 15 s, calcula la corriente I (en A) que circula por él.",
+              image: "img/u1-nivel1/nivel1-ej2.png",
+              imageAlt: "Conductor con flujo de carga Q de 45 Coulombs en un tiempo de 15 segundos",
+              unit: "A",
+              answer: 3,
+              tolerance: 0.05,
+              hint: "Aplica la fórmula I = Q / t dividiendo 45 C entre 15 s.",
+              procedure: "Usando la definición de corriente eléctrica: I = Q / t = 45 C / 15 s = 3 A."
             },
             {
               id: "u1n1e3",
-              type: "multiple",
-              question: "Segundo ejercicio de ejemplo opcion multiple (Nivel 1)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 0,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              type: "numeric",
+              question: "Una fuente de corriente directa entrega un trabajo W = 72 J para mover una carga Q = 8 C desde su terminal negativa hasta la positiva. Calcula el voltaje V (en V) de la fuente.",
+              image: "img/u1-nivel1/nivel1-ej3.png",
+              imageAlt: "Fuente de voltaje que realiza un trabajo de 72 Joules sobre una carga de 8 Coulombs",
+              unit: "V",
+              answer: 9,
+              tolerance: 0.05,
+              hint: "El voltaje es la energía por unidad de carga: V = W / Q.",
+              procedure: "Aplicando V = W / Q: V = 72 J / 8 C = 9 V."
             },
             {
               id: "u1n1e4",
-              type: "numeric",
-              question: "Calcula 10 / 2",
-              unit: "A",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Divide 10 entre 2.",
-              procedure: "10 / 2 = 5."
+              type: "multiple",
+              question: "Observa la clasificación de materiales según su resistencia eléctrica. ¿Cuál opción agrupa correctamente un conductor, un semiconductor y un aislante, en ese orden?",
+              image: "img/u1-nivel1/nivel1-ej4.png",
+              imageAlt: "Clasificación de materiales en conductores, semiconductores y aislantes según su resistencia eléctrica",
+              options: [
+                "Cobre (conductor), silicio (semiconductor) y hule (aislante)",
+                "Madera (conductor), cobre (semiconductor) y silicio (aislante)",
+                "Plástico (conductor), oro (semiconductor) y germanio (aislante)",
+                "Silicio (conductor), hule (semiconductor) y cobre (aislante)"
+              ],
+              answer: 0,
+              hint: "Los metales como el cobre o el oro son conductores; el silicio y el germanio son semiconductores; el hule, la madera y el plástico son aislantes.",
+              procedure: "El cobre ofrece baja oposición al paso de corriente (conductor), el silicio tiene conducción intermedia controlable (semiconductor) y el hule bloquea el paso de corriente (aislante)."
             }
           ]
         },
@@ -121,88 +156,131 @@ const CURRICULUM_DATA = {
           id: 2,
           unitId: 1,
           title: "Nivel 2: Ley de Ohm y Potencia",
-          shortDesc: "Calculo directo de voltaje, corriente, resistencia y consumo energetico en circuitos CD.",
+          shortDesc: "Cálculo de voltaje, corriente, resistencia y potencia absorbida o entregada en circuitos CD.",
           theory: {
-            heading: "Ley de Ohm y Potencia Electrica",
+            heading: "Ley de Ohm y Potencia Eléctrica",
             paragraphs: [
-              "En esta seccion se debe explicar la relacion proporcional entre voltaje, corriente y resistencia establecida por la Ley de Ohm.",
-              "Agrega aqui la definicion de potencia electrica (P) medida en Watts (W) y su relacion con la energia."
+              "<strong>Ley de Ohm:</strong> Establece que la corriente eléctrica (I) que circula por un resistor es directamente proporcional al voltaje (V) aplicado en sus terminales e inversamente proporcional a su resistencia (R). Su forma principal es <strong>V = I × R</strong>, y permite despejar cualquiera de las tres magnitudes conociendo las otras dos.",
+              "<strong>Potencia eléctrica (P):</strong> Es la razón de cambio de la energía con respecto al tiempo (p = dw/dt). Se mide en <strong>Watts (W)</strong>, donde 1 W = 1 J/s = 1 V·A, y se calcula mediante <strong>P = V × I</strong>. Al combinarla con la Ley de Ohm en resistores obtenemos <strong>P = I² × R</strong> y <strong>P = V² / R</strong>.",
+              "<strong>¿Absorbe (+) o entrega (−) potencia?</strong> Para saberlo aplicamos la convención pasiva de signos: si la corriente I <strong>entra por la terminal positiva (+)</strong> del elemento, usamos P = V × I (un resultado positivo indica que <strong>absorbe potencia</strong> y uno negativo que <strong>entrega potencia</strong>). Si la corriente entra por la terminal negativa (−), se usa P = −(V × I), o bien se invierte la flecha cambiando el signo de I."
             ],
             diagramSvg: `
-              <svg width="340" height="120" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="95" cy="60" r="42" fill="#203943"/>
-                <text x="95" y="48" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">V</text>
-                <line x1="65" y1="58" x2="125" y2="58" stroke="#91A9AD" stroke-width="2"/>
-                <text x="80" y="78" fill="#E8EEEE" font-size="13" font-weight="bold" text-anchor="middle">I</text>
-                <text x="110" y="78" fill="#E8EEEE" font-size="13" font-weight="bold" text-anchor="middle">R</text>
-                <circle cx="245" cy="60" r="42" fill="#52717A"/>
-                <text x="245" y="48" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">P</text>
-                <line x1="215" y1="58" x2="275" y2="58" stroke="#E8EEEE" stroke-width="2"/>
-                <text x="230" y="78" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">V</text>
-                <text x="260" y="78" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">I</text>
+              <svg width="360" height="130" viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="95" cy="58" r="42" fill="#203943"/>
+                <text x="95" y="46" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">V</text>
+                <line x1="65" y1="56" x2="125" y2="56" stroke="#91A9AD" stroke-width="2"/>
+                <text x="80" y="76" fill="#E8EEEE" font-size="13" font-weight="bold" text-anchor="middle">I</text>
+                <text x="110" y="76" fill="#E8EEEE" font-size="13" font-weight="bold" text-anchor="middle">R</text>
+                <text x="95" y="118" fill="#203943" font-size="11" font-weight="bold" text-anchor="middle">Ley de Ohm</text>
+
+                <circle cx="265" cy="58" r="42" fill="#52717A"/>
+                <text x="265" y="46" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">P</text>
+                <line x1="235" y1="56" x2="295" y2="56" stroke="#E8EEEE" stroke-width="2"/>
+                <text x="250" y="76" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">V</text>
+                <text x="280" y="76" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">I</text>
+                <text x="265" y="118" fill="#34515A" font-size="11" font-weight="bold" text-anchor="middle">Potencia Eléctrica</text>
               </svg>
             `
           },
           formulas: [
             {
-              name: "Formula de ejemplo 1",
-              expression: "X = Y + Z",
-              description: "Descripcion breve de la formula."
+              name: "Ley de Ohm (Voltaje)",
+              expression: "V = I × R",
+              description: "El voltaje (en V) equivale al producto de la corriente (en A) por la resistencia (en Ω)."
             },
             {
-              name: "Formula de ejemplo 2",
-              expression: "P = V * I",
-              description: "Descripcion breve de la segunda formula."
+              name: "Ley de Ohm (Despejes)",
+              expression: "I = V / R   |   R = V / I",
+              description: "Permiten calcular la corriente o la resistencia directamente a partir de las otras dos magnitudes."
+            },
+            {
+              name: "Potencia Eléctrica Base",
+              expression: "p = dw / dt   |   P = V × I",
+              description: "1 W = 1 J/s = 1 V·A. Si I entra por (+): P > 0 absorbe potencia; P < 0 entrega potencia."
+            },
+            {
+              name: "Potencia en un Resistor",
+              expression: "P = I² × R   |   P = V² / R",
+              description: "Formas equivalentes útiles cuando conoces solo corriente y resistencia, o solo voltaje y resistencia."
             }
           ],
           example: {
-            problem: "Problema de ejemplo para mostrar la estructura del Nivel 2.",
-            image: `<img src="assets/images/nivel2_ejemplo.png" alt="Circuito de ejemplo Nivel 2">`,
-            steps: [
-              "Paso 1: Identificar datos.",
-              "Paso 2: Aplicar formula.",
-              "Paso 3: Sustituir valores.",
-              "Paso 4: Obtener resultado."
+            problem: "Resolvamos dos circuitos básicos de corriente directa: a la izquierda hallaremos la corriente con la Ley de Ohm (V = 24 V, R = 8 Ω), y a la derecha calcularemos la potencia y su signo en un resistor (V = 12 V, R = 6 Ω).",
+            columns: [
+              {
+                title: "Ley de Ohm (V = 24 V, R = 8 Ω)",
+                image: "img/u1-nivel2/nivel2-ejemplo-ohm.png",
+                imageAlt: "Circuito de CD con fuente de 24 V y resistencia de 8 ohmios para calcular I",
+                steps: [
+                  "<strong>Paso 1:</strong> Identificamos los datos del circuito: V = 24 V y R = 8 Ω.",
+                  "<strong>Paso 2:</strong> Elegimos el despeje de corriente de la Ley de Ohm: I = V / R.",
+                  "<strong>Paso 3:</strong> Sustituimos valores: I = 24 V / 8 Ω = 3 A."
+                ]
+              },
+              {
+                title: "Potencia Eléctrica y Signo (V = 12 V, R = 6 Ω)",
+                image: "img/u1-nivel2/nivel2-ejemplo-potencia.png",
+                imageAlt: "Circuito de CD con fuente de 12 V y resistencia de 6 ohmios con polaridad positiva arriba donde entra la corriente",
+                steps: [
+                  "<strong>Paso 1:</strong> Hallamos la corriente con Ley de Ohm: I = V / R = 12 V / 6 Ω = 2 A.",
+                  "<strong>Paso 2:</strong> Como I entra por la terminal positiva (+) del resistor, aplicamos P = +V × I = (12 V)(2 A) = +24 W (también P = V² / R = 144 / 6 = 24 W).",
+                  "<strong>Paso 3:</strong> Como el resultado es positivo (+24 W), el resistor <strong>absorbe potencia</strong> (mientras que la fuente, donde I sale por +, tiene P = −24 W y <strong>entrega potencia</strong>)."
+                ]
+              }
             ]
           },
           exercises: [
             {
               id: "u1n2e1",
               type: "numeric",
-              question: "Calcula 2 + 3",
+              question: "Observa el circuito de corriente directa alimentado por una fuente V = 18 V conectada a un resistor R = 6 Ω. Calcula la corriente I (en A) que circula por el circuito.",
+              image: "img/u1-nivel2/nivel2-ej1.png",
+              imageAlt: "Circuito con fuente de 18 V y resistencia de 6 ohmios",
               unit: "A",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Suma ambos valores.",
-              procedure: "2 + 3 = 5."
+              answer: 3,
+              tolerance: 0.05,
+              hint: "Despeja la corriente usando la Ley de Ohm: I = V / R.",
+              procedure: "Aplicando la Ley de Ohm: I = V / R = 18 V / 6 Ω = 3 A."
             },
             {
               id: "u1n2e2",
-              type: "multiple",
-              question: "Ejercicio de ejemplo opcion multiple (Nivel 2)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 1,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              type: "numeric",
+              question: "En el circuito mostrado circula una corriente I = 2.5 A a través de una resistencia R = 10 Ω. Calcula el voltaje V (en V) de la fuente.",
+              image: "img/u1-nivel2/nivel2-ej2.png",
+              imageAlt: "Circuito con resistencia de 10 ohmios y corriente de 2.5 amperios",
+              unit: "V",
+              answer: 25,
+              tolerance: 0.05,
+              hint: "Multiplica corriente por resistencia usando V = I × R.",
+              procedure: "Por Ley de Ohm: V = I × R = 2.5 A × 10 Ω = 25 V."
             },
             {
               id: "u1n2e3",
               type: "numeric",
-              question: "Calcula 4 * 3",
+              question: "Observa el circuito donde una corriente I = 3 A atraviesa un resistor R = 4 Ω. Calcula la potencia eléctrica P (en W) disipada por el resistor.",
+              image: "img/u1-nivel2/nivel2-ej3.png",
+              imageAlt: "Circuito con corriente de 3 amperios circulando por una resistencia de 4 ohmios",
               unit: "W",
-              answer: 12,
-              tolerance: 0.1,
-              hint: "Multiplica ambos valores.",
-              procedure: "4 * 3 = 12."
+              answer: 36,
+              tolerance: 0.05,
+              hint: "Usa la fórmula P = I² × R (recuerda elevar primero 3 al cuadrado y después multiplicar por 4).",
+              procedure: "Aplicando P = I² × R: P = (3 A)² × 4 Ω = 9 × 4 = 36 W. (También: V = 3 × 4 = 12 V, y P = 12 V × 3 A = 36 W)."
             },
             {
               id: "u1n2e4",
               type: "multiple",
-              question: "Segundo ejercicio de ejemplo opcion multiple (Nivel 2)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 2,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              question: "Observa el elemento X con un voltaje V = 5 V (+ a la izquierda, − a la derecha) y una corriente I = 4 A que entra por la terminal negativa (−). ¿Cuál es su potencia y el elemento absorbe o entrega potencia?",
+              image: "img/u1-nivel2/nivel2-ej4.png",
+              imageAlt: "Elemento eléctrico X con voltaje de 5 V y corriente de 4 A entrando por la terminal negativa",
+              options: [
+                "P = +20 W (el elemento absorbe potencia)",
+                "P = −20 W (el elemento entrega potencia)",
+                "P = +9 W (el elemento absorbe potencia)",
+                "P = −1.25 W (el elemento entrega potencia)"
+              ],
+              answer: 1,
+              hint: "La corriente entra por la terminal negativa (−), por lo que en la convención pasiva se antepone signo menos: P = −(V × I).",
+              procedure: "Como I = 4 A entra por la terminal negativa (−) (equivalente a −4 A entrando por +), aplicamos P = −(V × I) = −(5 V × 4 A) = −20 W. Al ser negativa, el elemento entrega potencia."
             }
           ]
         }
@@ -538,87 +616,146 @@ const CURRICULUM_DATA = {
           id: 5,
           unitId: 3,
           title: "Nivel 5: Leyes de Kirchhoff",
-          shortDesc: "Ley de Corrientes de Kirchhoff (nodos) y Ley de Voltajes de Kirchhoff (lazos).",
+          shortDesc: "Ley de Corrientes de Kirchhoff (nodos) y Ley de Voltajes de Kirchhoff (lazos cerrados).",
           theory: {
             heading: "Leyes de Kirchhoff (LCK y LVK)",
             paragraphs: [
-              "En esta seccion se debe explicar la Ley de Corrientes de Kirchhoff (LCK) aplicada a nodos y la conservacion de la carga.",
-              "Explica tambien la Ley de Voltajes de Kirchhoff (LVK) aplicada a trayectorias cerradas o mallas."
+              "<strong>1. Ley de Corrientes de Kirchhoff (LCK):</strong> Se basa en la conservación de la carga eléctrica y se aplica en cualquier <strong>nodo</strong> (punto donde se unen dos o más ramas). Establece que la suma de las corrientes que entran a un nodo es exactamente igual a la suma de las corrientes que salen (<strong>Σ I_entran = Σ I_salen</strong>), o bien que su suma algebraica es cero.",
+              "<strong>2. Ley de Voltajes de Kirchhoff (LVK):</strong> Se basa en la conservación de la energía y se aplica en cualquier <strong>lazo o trayectoria cerrada</strong>. Establece que la suma algebraica de todas las subidas y caídas de voltaje alrededor del lazo es igual a cero (<strong>Σ V = 0</strong>).",
+              "<strong>Convención de signos en LVK:</strong> Al recorrer un lazo (por ejemplo, en sentido horario), si entras por la terminal negativa (−) y sales por la positiva (+) hay una subida de voltaje (+V); si entras por (+) y sales por (−) hay una caída de voltaje (−V)."
             ],
             diagramSvg: `
-              <svg width="340" height="105" viewBox="0 0 340 105" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="90" cy="52" r="8" fill="#203943"/>
-                <line x1="30" y1="52" x2="82" y2="52" stroke="#203943" stroke-width="3"/>
-                <line x1="98" y1="25" x2="150" y2="25" stroke="#52717A" stroke-width="3"/>
-                <line x1="98" y1="80" x2="150" y2="80" stroke="#52717A" stroke-width="3"/>
-                <text x="55" y="42" fill="#203943" font-size="11" font-weight="bold">I1 →</text>
-                <text x="125" y="18" fill="#34515A" font-size="11" font-weight="bold">→ I2</text>
-                <text x="125" y="96" fill="#34515A" font-size="11" font-weight="bold">→ I3</text>
-                <text x="245" y="45" fill="#203943" font-size="12" font-weight="bold" text-anchor="middle">LCK: I1 = I2 + I3</text>
-                <text x="245" y="70" fill="#34515A" font-size="12" font-weight="bold" text-anchor="middle">LVK: Suma V = 0</text>
-              </svg>
+              <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: center; width: 100%; padding: 0.4rem 0;">
+                <svg width="265" height="118" viewBox="0 0 265 118" xmlns="http://www.w3.org/2000/svg">
+                  <text x="132" y="16" fill="#203943" font-size="11.5" font-weight="bold" text-anchor="middle">LCK en un Nodo (Corrientes)</text>
+                  <line x1="35" y1="62" x2="118" y2="62" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="118" y1="62" x2="215" y2="38" stroke="#52717A" stroke-width="2.5"/>
+                  <line x1="118" y1="62" x2="215" y2="86" stroke="#52717A" stroke-width="2.5"/>
+                  <circle cx="118" cy="62" r="6" fill="#203943"/>
+                  <text x="68" y="52" fill="#203943" font-size="11" font-weight="bold" text-anchor="middle">I1 →</text>
+                  <text x="180" y="34" fill="#34515A" font-size="11" font-weight="bold">→ I2</text>
+                  <text x="180" y="99" fill="#34515A" font-size="11" font-weight="bold">→ I3</text>
+                  <text x="132" y="112" fill="#203943" font-size="11" font-weight="bold" text-anchor="middle">I1 = I2 + I3</text>
+                </svg>
+
+                <svg width="265" height="118" viewBox="0 0 265 118" xmlns="http://www.w3.org/2000/svg">
+                  <text x="132" y="16" fill="#203943" font-size="11.5" font-weight="bold" text-anchor="middle">LVK en un Lazo (Voltajes)</text>
+                  <rect x="42" y="34" width="180" height="58" rx="6" fill="none" stroke="#203943" stroke-width="2.5"/>
+                  <rect x="30" y="50" width="24" height="26" fill="#203943" rx="4"/>
+                  <text x="42" y="67" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">VT</text>
+                  <rect x="104" y="24" width="56" height="20" fill="#34515A" rx="4"/>
+                  <text x="132" y="38" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">V1</text>
+                  <rect x="104" y="82" width="56" height="20" fill="#52717A" rx="4"/>
+                  <text x="132" y="96" fill="#FFFFFF" font-size="10.5" font-weight="bold" text-anchor="middle">V2</text>
+                  <text x="132" y="67" fill="#52717A" font-size="11" font-weight="bold" text-anchor="middle">↻ ΣV = 0</text>
+                  <text x="132" y="114" fill="#203943" font-size="10.5" font-weight="bold" text-anchor="middle">VT − V1 − V2 = 0</text>
+                </svg>
+              </div>
             `
           },
           formulas: [
             {
-              name: "Formula de ejemplo 1",
-              expression: "X = Y + Z",
-              description: "Descripcion breve de la formula."
+              name: "LCK (Balance en un Nodo)",
+              expression: "Σ I_entran = Σ I_salen",
+              description: "La suma de corrientes que entran a un nodo siempre equivale a la suma de las que salen."
             },
             {
-              name: "Formula de ejemplo 2",
-              expression: "Suma V = 0",
-              description: "Descripcion breve de la segunda formula."
+              name: "LCK (Forma Algebraica)",
+              expression: "Σ I = 0",
+              description: "Con signo (+) para corrientes entrantes y (−) para salientes, la suma total en el nodo es cero."
+            },
+            {
+              name: "LVK (Trayectoria Cerrada)",
+              expression: "Σ V = 0",
+              description: "Al recorrer cualquier lazo cerrado, la suma algebraica de subidas y caídas de voltaje es cero."
+            },
+            {
+              name: "LVK (Fuentes y Caídas)",
+              expression: "Σ V_fuentes = Σ V_cargas",
+              description: "El voltaje suministrado por las fuentes del lazo se reparte entre las caídas en sus resistores."
             }
           ],
           example: {
-            problem: "Problema de ejemplo para mostrar la estructura del Nivel 5.",
-            image: `<img src="assets/images/nivel5_ejemplo.png" alt="Circuito de ejemplo Nivel 5">`,
-            steps: [
-              "Paso 1: Identificar datos.",
-              "Paso 2: Aplicar formula.",
-              "Paso 3: Sustituir valores.",
-              "Paso 4: Obtener resultado."
+            problem: "Apliquemos ambas leyes de Kirchhoff paso a paso: a la izquierda encontraremos una corriente faltante en el Nodo A mediante LCK, y a la derecha determinaremos una caída de voltaje en un lazo cerrado mediante LVK.",
+            columns: [
+              {
+                title: "Aplicación de LCK en el Nodo A",
+                image: "img/u3-nivel5/nivel5-ejemplo-lck.png",
+                imageAlt: "Nodo A donde entran I1 de 7 A e I2 de 3 A, y salen I3 de 4 A e I4 incógnita",
+                steps: [
+                  "<strong>Paso 1:</strong> Identificamos las corrientes que entran al nodo (I1 = 7 A, I2 = 3 A) y las que salen (I3 = 4 A, I4).",
+                  "<strong>Paso 2:</strong> Aplicamos LCK (Σ I_entran = Σ I_salen): 7 A + 3 A = 4 A + I4.",
+                  "<strong>Paso 3:</strong> Despejamos I4: 10 A − 4 A = I4 → I4 = 6 A."
+                ]
+              },
+              {
+                title: "Aplicación de LVK en un Lazo Cerrado",
+                image: "img/u3-nivel5/nivel5-ejemplo-lvk.png",
+                imageAlt: "Lazo cerrado con fuente VT de 20 V y caídas V1 de 6 V, V2 de 9 V y V3 incógnita",
+                steps: [
+                  "<strong>Paso 1:</strong> Recorremos el lazo en sentido horario aplicando LVK (Σ V = 0): +VT − V1 − V2 − V3 = 0.",
+                  "<strong>Paso 2:</strong> Sustituimos los voltajes conocidos: +20 V − 6 V − 9 V − V3 = 0.",
+                  "<strong>Paso 3:</strong> Despejamos V3: V3 = 20 V − 15 V = 5 V."
+                ]
+              }
             ]
           },
           exercises: [
             {
               id: "u3n5e1",
               type: "numeric",
-              question: "Calcula 2 + 3",
+              question: "Observa el Nodo A: entran las corrientes I1 = 8 A e I2 = 5 A, y salen I3 = 4 A e I4. Aplicando la Ley de Corrientes de Kirchhoff (LCK), calcula el valor de I4 (en A).",
+              image: "img/u3-nivel5/nivel5-ej1.png",
+              imageAlt: "Nodo A con corrientes entrantes de 8 A y 5 A, y corrientes salientes de 4 A e I4",
               unit: "A",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Suma ambos valores.",
-              procedure: "2 + 3 = 5."
+              answer: 9,
+              tolerance: 0.05,
+              hint: "Iguala la suma de corrientes que entran (8 + 5) con la suma de las que salen (4 + I4).",
+              procedure: "Por LCK: I1 + I2 = I3 + I4 → 8 A + 5 A = 4 A + I4 → 13 A = 4 A + I4 → I4 = 13 − 4 = 9 A."
             },
             {
               id: "u3n5e2",
-              type: "multiple",
-              question: "Ejercicio de ejemplo opcion multiple (Nivel 5)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 1,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              type: "numeric",
+              question: "Observa el lazo cerrado alimentado por VT = 24 V con tres resistencias cuyas caídas son V1 = 7 V, V2 = 11 V y V3. Aplicando la Ley de Voltajes de Kirchhoff (LVK), calcula V3 (en V).",
+              image: "img/u3-nivel5/nivel5-ej2.png",
+              imageAlt: "Lazo cerrado con fuente VT de 24 V y caídas V1 de 7 V, V2 de 11 V y V3 incógnita",
+              unit: "V",
+              answer: 6,
+              tolerance: 0.05,
+              hint: "Plantea la LVK en sentido horario: 24 − 7 − 11 − V3 = 0 y despeja V3.",
+              procedure: "Aplicando LVK en sentido horario: +24 V − 7 V − 11 V − V3 = 0 → V3 = 24 − 18 = 6 V."
             },
             {
               id: "u3n5e3",
-              type: "numeric",
-              question: "Calcula 9 - 4",
-              unit: "V",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Resta ambos valores.",
-              procedure: "9 - 4 = 5."
+              type: "multiple",
+              question: "Observa el lazo cerrado con dos fuentes de voltaje en serie que se suman (V1 = 10 V y V2 = 6 V) y dos resistores con caídas VR1 = 9 V y VR2. Según la LVK, ¿cuál es el valor de VR2?",
+              image: "img/u3-nivel5/nivel5-ej3.png",
+              imageAlt: "Lazo cerrado con fuentes V1 de 10 V y V2 de 6 V en serie y caídas VR1 de 9 V y VR2 incógnita",
+              options: [
+                "4 V",
+                "7 V",
+                "13 V",
+                "25 V"
+              ],
+              answer: 1,
+              hint: "Al recorrer el lazo en sentido horario ambas fuentes aportan subida (+10 V y +6 V) y ambas resistencias producen caída (−9 V − VR2 = 0).",
+              procedure: "Recorriendo el lazo en sentido horario con LVK: +10 V − 9 V − VR2 + 6 V = 0 → 16 V − 9 V = VR2 → VR2 = 7 V."
             },
             {
               id: "u3n5e4",
               type: "multiple",
-              question: "Segundo ejercicio de ejemplo opcion multiple (Nivel 5)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
+              question: "Observa el Nodo B donde entran I1 = 6 A e I2 = 2 A, y sale I3 = 10 A junto con una cuarta rama I4. ¿Cuál debe ser la magnitud y dirección de I4 para que se cumpla la LCK?",
+              image: "img/u3-nivel5/nivel5-ej4.png",
+              imageAlt: "Nodo B donde entran 6 A y 2 A, sale 10 A y se desconoce magnitud y dirección de I4",
+              options: [
+                "I4 = 2 A saliendo del nodo",
+                "I4 = 18 A saliendo del nodo",
+                "I4 = 2 A entrando al nodo",
+                "I4 = 4 A entrando al nodo"
+              ],
               answer: 2,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              hint: "Hasta ahora entran 6 + 2 = 8 A, pero salen 10 A. ¿Cuánta corriente hace falta que entre al nodo para equilibrar el balance?",
+              procedure: "Las corrientes entrantes conocidas suman 6 A + 2 A = 8 A, mientras que sale I3 = 10 A. Para cumplir Σ I_entran = Σ I_salen deben entrar 2 A adicionales por I4 (8 A + 2 A = 10 A)."
             }
           ]
         },
@@ -692,7 +829,7 @@ const CURRICULUM_DATA = {
             columns: [
               {
                 title: "Planteamiento en Circuito de 3 Mallas (LVK)",
-                image: "img/u2-nivel6/AnalisisMallas.png",
+                image: "img/u3-nivel6/AnalisisMallas.png",
                 imageAlt: "Circuito de 3 mallas con V1 y resistencias R1 a R6",
                 steps: [
                   "<strong>Paso 1 (Identificar corrientes):</strong> Tenemos 3 ventanas cerradas, asi que dibujamos 3 corrientes en sentido horario: I1 (Malla 1), I2 (Malla 2) e I3 (Malla 3).",
@@ -704,7 +841,7 @@ const CURRICULUM_DATA = {
               },
               {
                 title: "Planteamiento en Circuito de 3 Nodos (LCK)",
-                image: "img/u2-nivel6/AnalisisNodos.png",
+                image: "img/u3-nivel6/AnalisisNodos.png",
                 imageAlt: "Circuito de 3 nodos con fuente V1 y resistencias R1 a R5",
                 steps: [
                   "<strong>Paso 1 (Identificar nodos y referencia):</strong> Marcamos el cable de abajo como Referencia (0 V) y ubicamos los 3 puntos superiores: Nodo 1 (V1_nodo), Nodo 2 (V2) y Nodo 3 (V3).",
@@ -722,7 +859,7 @@ const CURRICULUM_DATA = {
               id: "u3n6e1",
               type: "multiple",
               question: "Observa el circuito de dos mallas (V1 = 12 V, R1 = 2 Ohm, R2 = 4 Ohm y R3 = 4 Ohm). Aplica la Ley de Voltajes de Kirchhoff (LVK) para calcular la corriente de malla I1 (en A).",
-              image: "img/u2-nivel6/Ejercicio1.png",
+              image: "img/u3-nivel6/Ejercicio1.png",
               imageAlt: "Circuito de dos mallas con V1 de 12 V, R1 de 2 Ohm, R2 de 4 Ohm y R3 de 4 Ohm",
               options: [
                 "1.5 A",
@@ -738,7 +875,7 @@ const CURRICULUM_DATA = {
               id: "u3n6e2",
               type: "numeric",
               question: "Observa el circuito de dos mallas con dos fuentes de voltaje (V1 = 16 V, V2 = 8 V, R1 = 2 Ohm, R2 = 4 Ohm y R3 = 4 Ohm). Determina la corriente de malla I1 (en A).",
-              image: "img/u2-nivel6/Ejercicio2.png",
+              image: "img/u3-nivel6/Ejercicio2.png",
               imageAlt: "Circuito de dos mallas con dos fuentes V1 de 16 V y V2 de 8 V",
               unit: "A",
               answer: 3,
@@ -750,7 +887,7 @@ const CURRICULUM_DATA = {
               id: "u3n6e3",
               type: "multiple",
               question: "Observa el circuito para analisis nodal (I1 = 6 A, R1 = 2 Ohm, R2 = 2 Ohm y R3 = 4 Ohm). Utilizando el metodo de voltajes de nodo con referencia en tierra (0 V), calcula el voltaje en el Nodo 1 (V1 en V).",
-              image: "img/u2-nivel6/Ejercicio3.png",
+              image: "img/u3-nivel6/Ejercicio3.png",
               imageAlt: "Circuito de dos nodos con fuente I1 de 6 A, R1 de 2 Ohm, R2 de 2 Ohm y R3 de 4 Ohm",
               options: [
                 "4 V",
@@ -766,7 +903,7 @@ const CURRICULUM_DATA = {
               id: "u3n6e4",
               type: "numeric",
               question: "En el circuito nodal mostrado (I1 = 8 A, I2 = 2 A, R1 = 2 Ohm, R2 = 2 Ohm y R3 = 4 Ohm), calcula el voltaje en el Nodo 2 (V2 en V) tomando el nodo inferior como referencia (0 V).",
-              image: "img/u2-nivel6/Ejercicio4.png",
+              image: "img/u3-nivel6/Ejercicio4.png",
               imageAlt: "Circuito de dos nodos con dos fuentes de corriente I1 de 8 A e I2 de 2 A",
               unit: "V",
               answer: 4,
