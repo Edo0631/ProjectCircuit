@@ -624,91 +624,155 @@ const CURRICULUM_DATA = {
         },
 
         /* --------------------------------------------------------------------
-           NIVEL 6
+           NIVEL 6: INTRODUCCION A NODOS Y MALLAS
            -------------------------------------------------------------------- */
         {
           id: 6,
           unitId: 3,
           title: "Nivel 6: Introduccion a Nodos y Mallas",
-          shortDesc: "Conceptos basicos de voltaje nodal, nodo de referencia y ecuaciones de malla.",
+          shortDesc: "Como identificar nodos y mallas, plantear sus ecuaciones y resolver circuitos paso a paso.",
+          // Seccion 1: Explicacion simple y dos diagramas separados (uno para Nodos y otro para Mallas)
           theory: {
-            heading: "Analisis Sistematico por Nodos y Mallas",
+            heading: "Como identificar Nodos y Mallas en un circuito",
             paragraphs: [
-              "En esta seccion se debe explicar el metodo de voltajes nodales tomando un nodo de referencia (tierra, 0 V).",
-              "Describe tambien los pasos generales para plantear corrientes de malla y resolver el sistema de ecuaciones."
+              "<strong>1. Que es un Nodo y cuando usar Analisis de Nodos:</strong> Un nodo es un punto donde se unen dos o mas cables o componentes. Para analizar por nodos, elegimos el cable de abajo como <strong>Referencia GND (0 V)</strong> y marcamos los puntos principales de arriba (Nodo V1, Nodo V2). Es el metodo mas rapido cuando tenemos fuentes de corriente o varias ramas conectadas en paralelo.",
+              "<strong>2. Que es una Malla y cuando usar Analisis de Mallas:</strong> Una malla es cada cuadro o camino cerrado dentro del circuito que no tiene otros caminos adentro. A cada ventana cerrada le asignamos una corriente girando en sentido horario (Malla I1, Malla I2). Es el metodo ideal cuando el circuito tiene varias ventanas cerradas con fuentes de voltaje.",
+              "<strong>Regla rapida para identificarlos:</strong> Si cuentas los puntos de union superiores respecto a tierra, estas viendo <strong>Nodos</strong> (calculas voltajes V1, V2). Si cuentas las ventanas cerradas del dibujo, estas viendo <strong>Mallas</strong> (calculas corrientes I1, I2)."
             ],
             diagramSvg: `
-              <svg width="340" height="105" viewBox="0 0 340 105" xmlns="http://www.w3.org/2000/svg">
-                <rect x="30" y="20" width="120" height="65" fill="none" stroke="#203943" stroke-width="2.5"/>
-                <rect x="150" y="20" width="120" height="65" fill="none" stroke="#203943" stroke-width="2.5"/>
-                <text x="90" y="57" fill="#34515A" font-size="12" font-weight="bold" text-anchor="middle">Malla I1 ↻</text>
-                <text x="210" y="57" fill="#34515A" font-size="12" font-weight="bold" text-anchor="middle">Malla I2 ↻</text>
-                <circle cx="150" cy="20" r="5" fill="#203943"/>
-                <text x="150" y="13" fill="#203943" font-size="11" font-weight="bold" text-anchor="middle">Nodo V1</text>
-                <text x="150" y="99" fill="#52717A" font-size="11" font-weight="bold" text-anchor="middle">Referencia GND (0 V)</text>
-              </svg>
+              <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: center; width: 100%; padding: 0.4rem 0;">
+                <svg width="260" height="115" viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">
+                  <text x="130" y="15" fill="#203943" font-size="11.5" font-weight="bold" text-anchor="middle">Circuito por Nodos (Puntos de union)</text>
+                  <rect x="30" y="34" width="200" height="58" fill="none" stroke="#203943" stroke-width="2.5"/>
+                  <line x1="130" y1="34" x2="130" y2="92" stroke="#203943" stroke-width="2.5"/>
+                  <circle cx="80" cy="34" r="5" fill="#203943"/>
+                  <text x="80" y="27" fill="#203943" font-size="11" font-weight="bold" text-anchor="middle">Nodo V1</text>
+                  <circle cx="180" cy="34" r="5" fill="#203943"/>
+                  <text x="180" y="27" fill="#203943" font-size="11" font-weight="bold" text-anchor="middle">Nodo V2</text>
+                  <text x="130" y="107" fill="#52717A" font-size="11" font-weight="bold" text-anchor="middle">Referencia GND (0 V)</text>
+                </svg>
+
+                <svg width="260" height="115" viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">
+                  <text x="130" y="15" fill="#203943" font-size="11.5" font-weight="bold" text-anchor="middle">Circuito por Mallas (Ventanas cerradas)</text>
+                  <rect x="30" y="34" width="100" height="58" fill="none" stroke="#203943" stroke-width="2.5"/>
+                  <rect x="130" y="34" width="100" height="58" fill="none" stroke="#203943" stroke-width="2.5"/>
+                  <text x="80" y="67" fill="#34515A" font-size="12" font-weight="bold" text-anchor="middle">Malla I1 ↻</text>
+                  <text x="180" y="67" fill="#34515A" font-size="12" font-weight="bold" text-anchor="middle">Malla I2 ↻</text>
+                  <text x="130" y="107" fill="#52717A" font-size="11" font-weight="bold" text-anchor="middle">2 trayectorias cerradas</text>
+                </svg>
+              </div>
             `
           },
+          // Seccion 2: 4 formulas cortas (2 de Mallas y 2 de Nodos)
           formulas: [
             {
-              name: "Formula de ejemplo 1",
-              expression: "X = Y + Z",
-              description: "Descripcion breve de la formula."
+              name: "Mallas - Ley de Voltajes (LVK)",
+              expression: "Suma V = 0",
+              description: "En cualquier trayectoria cerrada (malla), la suma de todos los voltajes de fuentes y resistencias es igual a cero."
             },
             {
-              name: "Formula de ejemplo 2",
+              name: "Mallas - Voltaje en resistencia",
+              expression: "VR = R * I",
+              description: "Multiplica la resistencia por la corriente de su malla. Si la resistencia esta entre dos mallas, se usa la resta de ambas corrientes (I1 - I2)."
+            },
+            {
+              name: "Nodos - Ley de Corrientes (LCK)",
+              expression: "Suma I_entran = Suma I_salen",
+              description: "Se aplica en cada nodo principal: la suma de las corrientes que entran al punto debe ser igual a las que salen."
+            },
+            {
+              name: "Nodos - Corriente en una rama",
               expression: "I = (Va - Vb) / R",
-              description: "Descripcion breve de la segunda formula."
+              description: "Para hallar la corriente entre dos nodos, resta el voltaje del nodo de salida menos el de llegada y divide entre la resistencia."
             }
           ],
+          // Seccion 3: Ejemplo guiado paso a paso con ambas imagenes
           example: {
-            problem: "Problema de ejemplo para mostrar la estructura del Nivel 6.",
-            image: `<img src="assets/images/nivel6_ejemplo.png" alt="Circuito de ejemplo Nivel 6">`,
-            steps: [
-              "Paso 1: Identificar datos.",
-              "Paso 2: Aplicar formula.",
-              "Paso 3: Sustituir valores.",
-              "Paso 4: Obtener resultado."
+            problem: "Observa ambos circuitos de ejemplo (3 Mallas y 3 Nodos). A continuacion se explica paso a paso como plantear todas sus ecuaciones usando solo los nombres de los componentes y las formulas, hasta dejar listo el sistema de ecuaciones para meterlo en la calculadora.",
+            columns: [
+              {
+                title: "Planteamiento en Circuito de 3 Mallas (LVK)",
+                image: "img/u2-nivel6/AnalisisMallas.png",
+                imageAlt: "Circuito de 3 mallas con V1 y resistencias R1 a R6",
+                steps: [
+                  "<strong>Paso 1 (Identificar corrientes):</strong> Tenemos 3 ventanas cerradas, asi que dibujamos 3 corrientes en sentido horario: I1 (Malla 1), I2 (Malla 2) e I3 (Malla 3).",
+                  "<strong>Paso 2 (Malla 1 con LVK):</strong> Recorremos la primera ventana: +V1 - VR1 - VR2 = 0. Sustituimos cada voltaje usando V = I * R (como R2 esta entre Malla 1 y Malla 2, usamos I1 - I2): <strong>V1 - R1*I1 - R2*(I1 - I2) = 0</strong>.",
+                  "<strong>Paso 3 (Malla 2 con LVK):</strong> Recorremos la ventana del centro (aqui no hay fuente): -VR2 - VR3 - VR4 = 0. Sustituimos por I * R (R2 se comparte con I1 y R4 se comparte con I3): <strong>-R2*(I2 - I1) - R3*I2 - R4*(I2 - I3) = 0</strong>.",
+                  "<strong>Paso 4 (Malla 3 con LVK):</strong> Recorremos la tercera ventana: -VR4 - VR5 - VR6 = 0. Sustituimos por I * R (R4 se comparte con I2): <strong>-R4*(I3 - I2) - R5*I3 - R6*I3 = 0</strong>.",
+                  "<strong>Paso 5 (Sistema listo para calculadora):</strong> Agrupamos los terminos de I1, I2 e I3 en las 3 ecuaciones: <br>1) (R1 + R2)*I1 - R2*I2 + 0*I3 = V1 <br>2) -R2*I1 + (R2 + R3 + R4)*I2 - R4*I3 = 0 <br>3) 0*I1 - R4*I2 + (R4 + R5 + R6)*I3 = 0 <br>Con este sistema de 3x3 ya solo sustituyes los valores de tus resistencias y fuente, lo metes en la calculadora en modo ecuaciones y te entrega directo los valores de I1, I2 e I3."
+                ]
+              },
+              {
+                title: "Planteamiento en Circuito de 3 Nodos (LCK)",
+                image: "img/u2-nivel6/AnalisisNodos.png",
+                imageAlt: "Circuito de 3 nodos con fuente V1 y resistencias R1 a R5",
+                steps: [
+                  "<strong>Paso 1 (Identificar nodos y referencia):</strong> Marcamos el cable de abajo como Referencia (0 V) y ubicamos los 3 puntos superiores: Nodo 1 (V1_nodo), Nodo 2 (V2) y Nodo 3 (V3).",
+                  "<strong>Paso 2 (LCK en Nodo 1):</strong> Aplicamos suma de corrientes igual a cero usando I = (Va - Vb) / R. Como R1 baja a tierra (0 V) y R2 va hacia Nodo 2: <strong>I_fuente - (V_nodo1 / R1) - ((V_nodo1 - V2) / R2) = 0</strong>.",
+                  "<strong>Paso 3 (LCK en Nodo 2):</strong> En el punto central se unen R2, R3 (que baja a 0 V) y R4 (que va hacia Nodo 3): <strong>((V_nodo1 - V2) / R2) - (V2 / R3) - ((V2 - V3) / R4) = 0</strong>.",
+                  "<strong>Paso 4 (LCK en Nodo 3):</strong> En el punto derecho llegan R4 y baja R5 hacia tierra (0 V): <strong>((V2 - V3) / R4) - (V3 / R5) = 0</strong>.",
+                  "<strong>Paso 5 (Sistema listo para calculadora):</strong> Al acomodar las 3 ecuaciones con las incognitas V_nodo1, V2 y V3, obtienes un sistema de 3 ecuaciones con 3 incognitas que se ingresa directo en la calculadora para obtener los 3 voltajes de nodo."
+                ]
+              }
             ]
           },
+          // Seccion 4: 4 ejercicios (2 de mallas y 2 de nodos)
           exercises: [
             {
               id: "u3n6e1",
               type: "multiple",
-              question: "Ejercicio de ejemplo opcion multiple (Nivel 6)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 1,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              question: "Observa el circuito de dos mallas (V1 = 12 V, R1 = 2 Ohm, R2 = 4 Ohm y R3 = 4 Ohm). Aplica la Ley de Voltajes de Kirchhoff (LVK) para calcular la corriente de malla I1 (en A).",
+              image: "img/u2-nivel6/Ejercicio1.png",
+              imageAlt: "Circuito de dos mallas con V1 de 12 V, R1 de 2 Ohm, R2 de 4 Ohm y R3 de 4 Ohm",
+              options: [
+                "1.5 A",
+                "2.0 A",
+                "3.0 A",
+                "6.0 A"
+              ],
+              answer: 2,
+              hint: "Plantea LVK en Malla 1: 12 - 2*I1 - 4*(I1 - I2) = 0, y en Malla 2: -4*(I2 - I1) - 4*I2 = 0 (de aqui sale I1 = 2*I2).",
+              procedure: "Malla 1: 12 - 2I1 - 4(I1 - I2) = 0 -> 3I1 - 2I2 = 6. Malla 2: -4(I2 - I1) - 4I2 = 0 -> I1 = 2I2. Sustituyendo: 3(2I2) - 2I2 = 6 -> 4I2 = 6 -> I2 = 1.5 A. Finalmente I1 = 2(1.5) = 3 A."
             },
             {
               id: "u3n6e2",
               type: "numeric",
-              question: "Calcula 2 + 3",
+              question: "Observa el circuito de dos mallas con dos fuentes de voltaje (V1 = 16 V, V2 = 8 V, R1 = 2 Ohm, R2 = 4 Ohm y R3 = 4 Ohm). Determina la corriente de malla I1 (en A).",
+              image: "img/u2-nivel6/Ejercicio2.png",
+              imageAlt: "Circuito de dos mallas con dos fuentes V1 de 16 V y V2 de 8 V",
               unit: "A",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Suma ambos valores.",
-              procedure: "2 + 3 = 5."
+              answer: 3,
+              tolerance: 0.05,
+              hint: "Malla 1: 16 - 2*I1 - 4*(I1 - I2) = 0. Malla 2: -4*(I2 - I1) - 4*I2 - 8 = 0.",
+              procedure: "Malla 1: 6I1 - 4I2 = 16 -> 3I1 - 2I2 = 8. Malla 2: -8I2 + 4I1 = 8 -> I1 = 2 + 2I2. Sustituyendo en Malla 1: 3(2 + 2I2) - 2I2 = 8 -> 4I2 = 2 -> I2 = 0.5 A. Entonces I1 = 2 + 2(0.5) = 3 A."
             },
             {
               id: "u3n6e3",
-              type: "numeric",
-              question: "Calcula 15 / 3",
-              unit: "A",
-              answer: 5,
-              tolerance: 0.1,
-              hint: "Divide 15 entre 3.",
-              procedure: "15 / 3 = 5."
+              type: "multiple",
+              question: "Observa el circuito para analisis nodal (I1 = 6 A, R1 = 2 Ohm, R2 = 2 Ohm y R3 = 4 Ohm). Utilizando el metodo de voltajes de nodo con referencia en tierra (0 V), calcula el voltaje en el Nodo 1 (V1 en V).",
+              image: "img/u2-nivel6/Ejercicio3.png",
+              imageAlt: "Circuito de dos nodos con fuente I1 de 6 A, R1 de 2 Ohm, R2 de 2 Ohm y R3 de 4 Ohm",
+              options: [
+                "4 V",
+                "6 V",
+                "9 V",
+                "12 V"
+              ],
+              answer: 2,
+              hint: "En Nodo 1: 6 = V1/2 + (V1 - V2)/2. En Nodo 2: (V1 - V2)/2 = V2/4 (de aqui sale 2*V1 = 3*V2).",
+              procedure: "LCK Nodo 1: 6 = V1/2 + (V1 - V2)/2 -> 12 = 2V1 - V2 -> V2 = 2V1 - 12. LCK Nodo 2: (V1 - V2)/2 = V2/4 -> 2V1 = 3V2. Sustituyendo: 2V1 = 3(2V1 - 12) -> 4V1 = 36 -> V1 = 9 V (y V2 = 6 V)."
             },
             {
               id: "u3n6e4",
-              type: "multiple",
-              question: "Segundo ejercicio de ejemplo opcion multiple (Nivel 6)",
-              options: ["Opcion A", "Opcion B", "Opcion C", "Opcion D"],
-              answer: 0,
-              hint: "Pista de ejemplo.",
-              procedure: "Procedimiento de ejemplo."
+              type: "numeric",
+              question: "En el circuito nodal mostrado (I1 = 8 A, I2 = 2 A, R1 = 2 Ohm, R2 = 2 Ohm y R3 = 4 Ohm), calcula el voltaje en el Nodo 2 (V2 en V) tomando el nodo inferior como referencia (0 V).",
+              image: "img/u2-nivel6/Ejercicio4.png",
+              imageAlt: "Circuito de dos nodos con dos fuentes de corriente I1 de 8 A e I2 de 2 A",
+              unit: "V",
+              answer: 4,
+              tolerance: 0.05,
+              hint: "En Nodo 1: 8 = V1/2 + (V1 - V2)/2. En Nodo 2: (V1 - V2)/2 = V2/4 + 2.",
+              procedure: "LCK Nodo 1: 8 = V1/2 + (V1 - V2)/2 -> 2V1 - V2 = 16. LCK Nodo 2: (V1 - V2)/2 = V2/4 + 2 -> 2V1 - 3V2 = 8. Restando ambas ecuaciones: 2V2 = 8 -> V2 = 4 V (y V1 = 10 V)."
             }
           ]
         }
